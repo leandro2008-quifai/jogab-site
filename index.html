@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogab Microcrédito - Crédito Rápido e Acessível</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde: #0B8A3E;
+            --dourado: #C9A44A;
+            --branco: #FFFFFF;
+            --cinza-claro: #f5f5f5;
+            --cinza-escuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--cinza-escuro);
+            background-color: var(--branco);
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--verde);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .logo-img i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+            color: var(--verde);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--verde);
+        }
+
+        .whatsapp-btn {
+            background-color: var(--verde);
+            color: var(--branco);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .whatsapp-btn i {
+            margin-right: 5px;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #0a7a36;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--verde);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(11, 138, 62, 0.8), rgba(11, 138, 62, 0.8));
+            color: var(--branco);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--dourado);
+            color: var(--branco);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #b8943a;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--verde);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--dourado);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: var(--cinza-claro);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image i {
+            font-size: 5rem;
+            color: var(--verde);
+        }
+
+        /* Mission, Vision, Values */
+        .mvw {
+            background-color: var(--cinza-claro);
+        }
+
+        .mvw-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .mvw-item {
+            flex: 1;
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .mvw-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .mvw-item i {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .mvw-item h3 {
+            color: var(--verde);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Services */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            background-color: var(--verde);
+            color: var(--branco);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+        }
+
+        .service-content {
+            padding: 20px;
+        }
+
+        .service-content h3 {
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: var(--cinza-claro);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--branco);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .file-upload:hover {
+            border-color: var(--verde);
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            color: var(--verde);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo h3 {
+            color: var(--branco);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .footer-logo p {
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-links h4 {
+            color: var(--branco);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--branco);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--branco);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--verde);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--branco);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav ul {
+            flex-direction: column;
+            list-style: none;
+        }
+
+        .mobile-nav ul li {
+            margin: 10px 0;
+        }
+
+        .mobile-nav ul li a {
+            text-decoration: none;
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            display: block;
+            padding: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .mvw-container {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h1>Jogab Microcrédito</h1>
+            </div>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#solicitar">Solicitar Crédito</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <a href="https://wa.me/258872165534" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Fale Conosco
+            </a>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#solicitar">Solicitar Crédito</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2>Crédito rápido, acessível e responsável</h2>
+            <p>Do seu jeito, no seu tempo. Soluções financeiras para impulsionar seus projetos e negócios.</p>
+            <a href="#solicitar" class="btn">Solicitar Microcrédito Agora</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre">
+        <div class="container">
+            <h2>Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>O Jogab Microcrédito é uma instituição financeira moçambicana que atua nas províncias de Nampula e Cabo Delgado, dedicada a oferecer soluções de crédito rápido e acessível para todos. Trabalhamos com um modelo simples e eficaz, que permite ao cliente obter financiamento imediato e realizar o reembolso dentro do mesmo mês, respondendo com agilidade às suas necessidades pessoais ou profissionais.</p>
+                    <p>Acreditamos que o acesso ao crédito é uma ferramenta poderosa para promover inclusão financeira e fortalecer a economia local. Por isso, os nossos serviços estendem-se a funcionários do setor público e privado, empreendedores, comerciantes e cidadãos individuais, contribuindo para que cada pessoa possa transformar os seus objetivos em conquistas reais.</p>
+                    <p>No Jogab Microcrédito, unimos rapidez, confiança e proximidade para apoiar o desenvolvimento sustentável das comunidades onde atuamos.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-handshake"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission, Vision, Values -->
+    <section class="mvw">
+        <div class="container">
+            <h2>Nossa Missão, Visão e Valores</h2>
+            <div class="mvw-container">
+                <div class="mvw-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Missão</h3>
+                    <p>Facilitar o acesso rápido e responsável a microcréditos, promovendo a inclusão financeira e o desenvolvimento económico das comunidades onde atuamos.</p>
+                </div>
+                <div class="mvw-item">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visão</h3>
+                    <p>Ser a principal referência em microcrédito rápido e acessível em Moçambique, reconhecida pela nossa transparência e compromisso com o cliente.</p>
+                </div>
+                <div class="mvw-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>Valores</h3>
+                    <p>Rapidez, Transparência, Inclusão, Responsabilidade, Proximidade e Comprometimento com o desenvolvimento das comunidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicos">
+        <div class="container">
+            <h2>Serviços Oferecidos</h2>
+            <div class="services-container">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Microcrédito Individual</h3>
+                        <p>Crédito pessoal rápido para suas necessidades imediatas, com condições flexíveis de pagamento.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Crédito para Funcionários Públicos</h3>
+                        <p>Condições especiais para funcionários públicos com descontos em folha de pagamento.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Crédito para Pequenos Negócios</h3>
+                        <p>Financiamento para capital de giro, expansão ou investimento no seu negócio.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Consultoria Financeira</h3>
+                        <p>Orientação especializada para melhor gestão das suas finanças pessoais ou empresariais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="solicitar">
+        <div class="container">
+            <h2>Solicitar Crédito</h2>
+            <div class="form-container">
+                <form id="creditForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bi">Número do BI</label>
+                            <input type="text" id="bi" name="bi" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endereco">Endereço</label>
+                        <input type="text" id="endereco" name="endereco" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="valor">Valor Desejado (MZN)</label>
+                            <input type="number" id="valor" name="valor" min="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rendimento">Rendimento Mensal Aproximado (MZN)</label>
+                            <input type="number" id="rendimento" name="rendimento" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipoCredito">Tipo de Crédito</label>
+                        <select id="tipoCredito" name="tipoCredito" required>
+                            <option value="">Selecione...</option>
+                            <option value="individual">Individual</option>
+                            <option value="negocio">Negócio</option>
+                            <option value="funcionario">Funcionário Público</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contatoReferencia">Nome e Contacto de Referência</label>
+                        <input type="text" id="contatoReferencia" name="contatoReferencia" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fab fa-whatsapp"></i> Enviar para WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h3>Jogab Microcrédito</h3>
+                    <p>Oferecendo soluções financeiras rápidas e acessíveis para impulsionar seus projetos e negócios em Moçambique.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#solicitar">Solicitar Crédito</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +258 87 216 5534</li>
+                        <li><i class="fas fa-envelope"></i> jogabmicrocredito@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nampula & Cabo Delgado, Moçambique</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Jogab Microcrédito - Todos os direitos reservados. Desenvolvido por Leandro20008</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenu').addEventListener('click', function() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        });
+
+        // Form Submission
+        document.getElementById('creditForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                nome: document.getElementById('nome').value,
+                telefone: document.getElementById('telefone').value,
+                email: document.getElementById('email').value,
+                bi: document.getElementById('bi').value,
+                endereco: document.getElementById('endereco').value,
+                valor: document.getElementById('valor').value,
+                rendimento: document.getElementById('rendimento').value,
+                tipoCredito: document.getElementById('tipoCredito').value,
+                contatoReferencia: document.getElementById('contatoReferencia').value
+            };
+            
+            // Prepare WhatsApp message
+            const message = `📋 *PEDIDO DE MICROCRÉDITO - JOGAB*
+
+👤 *Dados Pessoais:*
+• Nome: ${formData.nome}
+• Telefone: ${formData.telefone}
+• E-mail: ${formData.email}
+• BI: ${formData.bi}
+• Endereço: ${formData.endereco}
+
+💳 *Informações de Crédito:*
+• Valor Solicitado: ${formData.valor} MZN
+• Rendimento Mensal: ${formData.rendimento} MZN
+• Tipo: ${formData.tipoCredito}
+
+📞 *Referência:*
+• ${formData.contatoReferencia}
+
+_Pronto para análise dos documentos!_`;
+            
+            // Redirect to WhatsApp
+            window.open(`https://wa.me/258872165534?text=${encodeURIComponent(message)}`, '_blank');
+            
+            // Show success message
+            alert('Formulário enviado! Agora você será direcionado para o WhatsApp.');
+            
+            // Reset form
+            document.getElementById('creditForm').reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobileNav').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
